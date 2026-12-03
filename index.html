@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpo Literário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm, bookish
+   IDEA the card-catalog drawer of an old library: each suggestion is a typed index card
+   PICTURE the drawer of index cards with results, open at the top beside the request slip
+   COLOUR oxblood leather band, index-card white with blue rules and a red head line, stamp-blue accent
+   TYPE Young Serif display + Figtree text, Courier Prime on the cards
+   LAYOUT laptop: request slip left on the oxblood band, drawer right; phone: title, drawer, slip */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe9,#170d10);
+--ink:light-dark(#22161a,#f3ebe6);
+--soft:light-dark(#6b5a5f,#b9a8ad);
+--ox:light-dark(#6d1f2c,#3a1018);
+--oxd:light-dark(#4f1420,#2a0b11);
+--card:light-dark(#fffdf8,#261c20);
+--rule:light-dark(#c9dcef,#3b4a5c);
+--red:light-dark(#d9425b,#e0607a);
+--blue:light-dark(#1f4fbf,#7ea2ff);
+--line:light-dark(#e4d9d4,#3a2d32)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.top{background:var(--ox);color:#fbefe9;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(28px,4vw,56px)}
+.wrap{max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"i d" "f d";gap:clamp(20px,3vw,40px) clamp(20px,3vw,40px);align-items:start}
+.intro{grid-area:i}.req{grid-area:f}.drawer{grid-area:d}
+h1{font-size:clamp(34px,4.6vw,50px);text-wrap:balance}
+.lead{margin:10px 0 0;color:#f0d9d3;max-width:34em}
+.slip{background:var(--oxd);border:1px solid #8a3a47;border-radius:14px;padding:20px}
+.slip label,.slip .lab{display:block;font-weight:700;font-size:14px;margin:0 0 6px;color:#fbefe9}
+.field{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #9c4c58;background:transparent;color:#fbefe9;cursor:pointer}
+.chip[aria-pressed=true]{background:#fbefe9;color:var(--ox);border-color:#fbefe9;font-weight:700}
+.chip:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7ea2ff;outline-offset:2px}
+textarea,input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #9c4c58;background:#fffaf6;color:#22161a}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.go{width:100%;min-height:52px;border:0;border-radius:12px;background:#fbefe9;color:var(--ox);font:700 17px Figtree,sans-serif;cursor:pointer}
+.go:hover{background:#fff}
+.go[disabled]{opacity:.6;cursor:wait}
+.drawer{background:var(--card);border-radius:14px;padding:clamp(16px,2.4vw,24px);box-shadow:0 2px 0 rgba(0,0,0,.25);color:var(--ink)}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.dhead h2{font-size:26px}
+.note{font-size:13px;color:var(--soft)}
+.status{font-size:15px;color:var(--soft);min-height:1.5em;margin:0 0 10px}
+.status.err{color:var(--red)}
+.sec{font-weight:700;font-size:14px;color:var(--soft);margin:16px 0 8px}
+.cards{display:grid;gap:14px}
+.ic{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px 14px 18px;
+background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);
+background-size:100% 2px,100% 100%;background-position:0 46px,0 52px;background-repeat:no-repeat,no-repeat;
+animation:in .35s ease-out both}
+.ic.store{border:2px solid var(--blue)}
+.ic h3{font:700 18px/1.25 "Courier Prime",monospace;margin:0 0 18px;padding-right:90px}
+.ic .by{font:400 15px "Courier Prime",monospace;color:var(--soft)}
+.ic p{font:400 15px/28px "Courier Prime",monospace;margin:0 0 10px}
+.stamp{position:absolute;top:12px;right:12px;font:700 12px Figtree,sans-serif;color:var(--blue);border:2px solid var(--blue);border-radius:4px;padding:2px 7px;transform:rotate(4deg);white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;font:700 15px Figtree,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer}
+.btn.amz{background:#232f3e;color:#fff;border-color:#232f3e}
+.btn.ml{background:#ffe600;color:#2d3277;border-color:#e5cf00}
+.btn.shop{background:var(--blue);color:#fff;border-color:var(--blue)}
+.price{font:700 15px Figtree,sans-serif;white-space:nowrap;color:var(--blue);margin-right:6px;align-self:center}
+.more{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.disc{font-size:13px;color:var(--soft);margin:14px 0 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.box h2{font-size:24px;margin-bottom:10px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.box li{margin-bottom:6px}
+.cat{width:100%;border-collapse:collapse;font-size:15px}
+.cat td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.cat td:last-child{text-align:right;white-space:nowrap}
+.box input{border-color:var(--line);background:var(--bg);color:var(--ink);margin:4px 0 8px}
+.big{font-size:clamp(28px,3.4vw,40px)}
+.filt .chip{border-color:var(--line);color:var(--ink)}
+.filt .chip[aria-pressed=true]{background:var(--ox);color:#fbefe9;border-color:var(--ox)}
+.filt{margin:14px 0 18px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.mini{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
+.mini b{font-weight:700;line-height:1.3}
+.mini .acts{margin-top:auto}
+.cattag{font-size:13px;color:var(--soft)}
+.saved{font-size:13px;color:var(--blue);min-height:1.2em}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--soft);border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ic,.spin{animation:none}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "d" "f"}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap grid">
+  <div class="intro">
+   <h1>Garimpo Literário</h1>
+   <p class="lead">Diga o que você procura e do que gosta. A gente garimpa o livro ou o acessório certo entre produtos reais da Amazon e do Mercado Livre.</p>
+  </div>
+  <form class="slip req" id="f" autocomplete="off">
+   <div class="field">
+    <span class="lab" id="lt">O que você procura</span>
+    <div class="chips" id="tipos" role="group" aria-labelledby="lt"></div>
+   </div>
+   <div class="field">
+    <label for="gosto">Do que você (ou a pessoa) gosta</label>
+    <textarea id="gosto" placeholder="Livros favoritos, gêneros, personagens, cores, estilo..."></textarea>
+   </div>
+   <div class="two field">
+    <div><label for="pra">É para</label>
+     <select id="pra"><option value="mim">Mim</option><option value="presente">Presente</option></select></div>
+    <div><label for="idade">Idade de quem vai usar</label>
+     <input id="idade" type="number" min="3" max="110" inputmode="numeric"></div>
+   </div>
+   <div class="field">
+    <label for="faixa">Quanto quer gastar</label>
+    <select id="faixa"><option>Até R$ 30</option><option selected>R$ 30 a R$ 80</option><option>R$ 80 a R$ 150</option><option>Sem limite</option></select>
+   </div>
+   <button class="go" id="go" type="submit">Garimpar</button>
+  </form>
+  <section class="drawer" id="drawer" aria-live="polite">
+   <div class="dhead"><h2>Fichas encontradas</h2><span class="note" id="tag"></span></div>
+   <p class="status" id="st"></p>
+   <div id="res"></div>
+   <div class="more" id="more" hidden>
+    <button class="btn" id="outra" type="button">Garimpar outras opções</button>
+    <button class="btn" id="limpa" type="button">Começar de novo</button>
+   </div>
+   <p class="disc">Os links da Amazon e do Mercado Livre podem gerar comissão para o Garimpo Literário, sem custo extra para você.</p>
+  </section>
+ </div>
+</header>
+
+<section class="band" id="catalogo">
+ <div class="wrap">
+  <div class="dhead"><h2 class="big">Catálogo de achados reais</h2><span class="note" id="cnt"></span></div>
+  <p class="note">Produtos à venda na Amazon e no Mercado Livre, conferidos em 3/12/2026. Preço e estoque mudam, por isso o preço só aparece na loja.</p>
+  <div class="chips filt" id="filt" role="group" aria-label="Filtrar por tipo"></div>
+  <div class="cgrid" id="cgrid"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap cols">
+  <div class="box">
+   <h2>Seus links de afiliado</h2>
+   <label for="amz">Tag de afiliado da Amazon</label>
+   <input id="amz" placeholder="ex.: garimpo-20">
+   <label for="mlk">Link do seu perfil de afiliado no Mercado Livre</label>
+   <input id="mlk" placeholder="opcional, para usar depois">
+   <p class="saved" id="sv"></p>
+   <p class="note">A tag da Amazon entra em todos os links da Amazon. No Mercado Livre o link de comissão é gerado pela ferramenta deles, então por enquanto o botão abre o anúncio normal.</p>
+  </div>
+  <div class="box">
+   <h2>Como o app funciona</h2>
+   <ol>
+    <li>A pessoa escolhe o item e conta o gosto dela.</li>
+    <li>Para acessórios, a IA escolhe os produtos reais do catálogo que combinam e explica por quê.</li>
+    <li>Para livros, sugere títulos reais com edição no Brasil.</li>
+    <li>Cada ficha leva direto ao anúncio pelo seu link.</li>
+    <li>Para crescer o catálogo, é só adicionar itens na lista <b>CAT</b> do código.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+// Catálogo de produtos reais (conferidos em 3/12/2026). f = faixa de preço aproximada: b até 30, m 30-80, a 80-150, s acima de 150
+const CAT=[
+ {id:"a1",cat:"Marca-página",loja:"amazon",nome:"Marca-página magnético Love Ler (Imania)",tags:"magnético, frase, amor por livros, simples",f:"b",url:"https://www.amazon.com.br/Marca-P%C3%A1gina-Magn%C3%A9tico-Marcador-Bookmar/dp/B0D4MQ4CDV"},
+ {id:"a2",cat:"Marca-página",loja:"amazon",nome:"Marcador de página magnético Tilibra, 2 unidades",tags:"magnético, delicado, estampas, não estraga a página",f:"b",url:"https://www.amazon.com.br/Marcador-P%C3%A1gina-Magn%C3%A9tico-com-Unidades/dp/B09B2LBGM8"},
+ {id:"a3",cat:"Marca-página",loja:"amazon",nome:"Marcador magnético Van Gogh, kit com 4",tags:"arte, pintura, clássico, magnético",f:"m",url:"https://www.amazon.com.br/Marcador-P%C3%A1gina-Magn%C3%A9tico-Gogh-unidades/dp/B09DGQV6VQ"},
+ {id:"a4",cat:"Marca-página",loja:"amazon",nome:"Marcador magnético Friends, kit com 4",tags:"série de TV, humor, magnético",f:"m",url:"https://www.amazon.com.br/Marcador-P%C3%A1gina-Magn%C3%A9tico-Marcadores-Friends/dp/B09HSS457C"},
+ {id:"a5",cat:"Marca-página",loja:"amazon",nome:"Marca-página magnético Capivara, 3 unidades",tags:"fofo, animais, humor, brasileiro, magnético",f:"b",url:"https://www.amazon.com.br/Magn%C3%A9tico-Capivara-Cadernos-Agendas-Unidades/dp/B0DY8DW75L"},
+ {id:"a6",cat:"Marca-página",loja:"amazon",nome:"Marca-página magnético tema Harry, kit com 4",tags:"bruxos, magia, escola de magia, fantasia",f:"m",url:"https://www.amazon.com.br/Marcador-p%C3%A1gina-livro-Harry-marcadores/dp/B09LZ3JDX9"},
+ {id:"a8",cat:"Marca-página",loja:"amazon",nome:"Marca-página de dragão fofo impresso em 3D",tags:"dragão, fantasia, fofo, aventura, presente",f:"m",url:"https://www.amazon.com.br/Marcador-impresso-marcador-exclusivo-adolescentes/dp/B0HS77CXRF"},
+ {id:"a9",cat:"Marca-página",loja:"amazon",nome:"Marcadores de dragão em acrílico, 4 peças",tags:"dragão, fantasia sombria, gótico, colecionar",f:"m",url:"https://www.amazon.com.br/papelaria-marcadores-acr%C3%ADlicos-suprimentos-presentes/dp/B0D7H4RKL6"},
+ {id:"a10",cat:"Marca-página",loja:"amazon",nome:"Marcador de livro de dragão FRluceat",tags:"dragão, fantasia, adolescente, presente",f:"m",url:"https://www.amazon.com.br/FRluceat-Mercadoria-presentes-adolescentes-decora%C3%A7%C3%A3o/dp/B0CQRFDGK3"},
+ {id:"m1",cat:"Marca-página",loja:"ml",nome:"Marcador de metal com pingente (chave, anjo ou cruz), dá para gravar o nome",tags:"metal, personalizado, presente, nome gravado, chave, religioso",f:"b",url:"https://produto.mercadolivre.com.br/MLB-1816618067-marcador-pagina-livro-agenda-metal-presente-pratico-pingente-_JM"},
+ {id:"m2",cat:"Marca-página",loja:"ml",nome:"Marcador de metal com relicário porta-foto",tags:"metal, foto, lembrança, romântico, presente",f:"m",url:"https://produto.mercadolivre.com.br/MLB-2050337520-marcador-de-pagina-livro-metal-com-relicario-porta-foto-_JM"},
+ {id:"m3",cat:"Marca-página",loja:"ml",nome:"Marcador de metal folha dourada, estilo oriental",tags:"metal, dourado, elegante, oriental, natureza, flor de lótus",f:"m",url:"https://produto.mercadolivre.com.br/MLB-1858781684-marcador-de-pagina-livro-metal-folha-dourada-estilo-oriental-_JM"},
+ {id:"l1",cat:"Luminária",loja:"amazon",nome:"Luz de leitura LED com clip, recarregável, 3 cores de luz",tags:"ler à noite, cama, viagem, recarregável",f:"m",url:"https://www.amazon.com.br/Luz-Leitura-para-Livro-Clip/dp/B0FQFBWQQB"},
+ {id:"l2",cat:"Luminária",loja:"amazon",nome:"Luz de leitura com clip recarregável, 3 níveis de brilho",tags:"ler à noite, estudo, portátil",f:"m",url:"https://www.amazon.com.br/Leitura-Recarregavel-Portatil-Marcador-Ajustavel/dp/B083XHYWMT"},
+ {id:"l3",cat:"Luminária",loja:"amazon",nome:"Luz de leitura USB-C com braço flexível 360°",tags:"ler à noite, viagem, flexível, USB-C",f:"m",url:"https://www.amazon.com.br/Lumin%C3%A1ria-Port%C3%A1til-Recarreg%C3%A1vel-Ajust%C3%A1vel-Flex%C3%ADvel/dp/B0HK2W2YZH"},
+ {id:"p1",cat:"Porta-livro",loja:"ml",nome:"Book sleeve de tecido matelassê (Matellasse)",tags:"proteger livro, mochila, bolsa, fofo, tecido",f:"m",url:"https://produto.mercadolivre.com.br/MLB-1191664704-livro-o-pente-penteia-olegario-alfredo-_JM"},
+ {id:"p2",cat:"Porta-livro",loja:"ml",nome:"Book sleeve For Book Lovers, lona impermeável",tags:"proteger livro, gatos, impermeável, mochila",f:"b",url:"https://www.mercadolivre.com.br/book-sleeve-for-book-lovers/p/MLB2107182278"},
+ {id:"p3",cat:"Porta-livro",loja:"amazon",nome:"Capa de livro acolchoada com zíper e bolsos (Aplufine)",tags:"proteger livro, Kindle, zíper, viagem",f:"m",url:"https://www.amazon.com.br/Aplufine-Acolchoado-Acolchoadas-Brochuras-Presentes/dp/B0C9TX8DQF"},
+ {id:"s1",cat:"Suporte de livro",loja:"amazon",nome:"Suporte de livro de mesa em acrílico, dobrável",tags:"estudo, mesa, mãos livres, moderno",f:"m",url:"https://www.amazon.com.br/Acr%C3%ADlico-Transparente-Pleg%C3%A1vel-Ajust%C3%A1vel-Transportar/dp/B0G8KF9L7L"},
+ {id:"s2",cat:"Suporte de livro",loja:"amazon",nome:"Suporte de livro de madeira para mesa",tags:"estudo, madeira, crianças, mesa",f:"m",url:"https://www.amazon.com.br/Suporte-Multifuncional-Estudantes-Crian%C3%A7as-original/dp/B0BX5C9JNF"},
+ {id:"s3",cat:"Suporte de livro",loja:"amazon",nome:"Apoio de leitura para sofá, rede ou praia",tags:"conforto, sofá, cama, mãos livres",f:"m",url:"https://www.amazon.com.br/Apoio-Leitura-para-Livros-Confort%C3%A1vel/dp/B0FX41FPMW"},
+ {id:"e1",cat:"Ex-libris",loja:"ml",nome:"Carimbos ex-libris personalizados (anúncios no Mercado Livre)",tags:"personalizado, nome, colecionador, biblioteca pessoal",f:"a",url:"https://lista.mercadolivre.com.br/ex-libris-personalizado"},
+ {id:"b1",cat:"Book nook",loja:"amazon",nome:"Book nook Recanto do Livro: Depois da Chuva (Fovolat)",tags:"montar, miniatura, decoração de estante, LED, 14+",f:"s",url:"https://www.amazon.com.br/BookNook-Bookshelf-Bookends-quebra-madeira-Fovolat/dp/B0C6JF4MMV"}
+];
+const CATS=[...new Set(CAT.map(c=>c.cat))];
+const TIPOS=["Livro",...CATS,"Kit presente"];
+const LOJA={amazon:"Amazon",ml:"Mercado Livre"};
+const FX={"Até R$ 30":["b"],"R$ 30 a R$ 80":["b","m"],"R$ 80 a R$ 150":["b","m","a"],"Sem limite":["b","m","a","s"]};
+const EX={tipo:"Marca-página",gosto:"Amo Percy Jackson e histórias com dragões. Gosto de coisas com cara de aventura.",pra:"presente",idade:13,faixa:"R$ 30 a R$ 80",
+ resp:{comentario:"Para quem ama aventura e dragões, estes três combinam e cabem no orçamento.",itens:[
+  {id:"a8",motivo:"Um dragão fofo saindo do livro tem tudo a ver com quem gosta de aventura, e é um presente diferente."},
+  {id:"a10",motivo:"Outro dragão de fantasia, pensado para leitores adolescentes."},
+  {id:"m1",motivo:"O pingente de chave lembra uma aventura, e dá para gravar o nome de quem vai ganhar."}],sugestoes:[]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tipo=EX.tipo, vistos=[], sample=null, busy=false, last=null, filtro="Todos";
+const ls={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function link(item){
+ const t=$("amz").value.trim();
+ if(item.loja==="amazon"&&t)return item.url+(item.url.includes("?")?"&":"?")+"tag="+encodeURIComponent(t);
+ return item.url;
+}
+function amzSearch(q){const t=$("amz").value.trim();return "https://www.amazon.com.br/s?k="+encodeURIComponent(q)+(t?"&tag="+encodeURIComponent(t):"");}
+function mlSearch(q){return "https://lista.mercadolivre.com.br/"+encodeURIComponent(q.trim().replace(/\s+/g,"-"));}
+const btn=it=>`<a class="btn ${it.loja==="amazon"?"amz":"ml"}" href="${esc(link(it))}" target="_blank" rel="noopener sponsored">Ver no ${it.loja==="amazon"?"site da Amazon":"Mercado Livre"}</a>`;
+
+$("tipos").innerHTML=TIPOS.map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tipo}">${esc(t)}</button>`).join("");
+$("tipos").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tipo=b.dataset.t;for(const c of $("tipos").children)c.setAttribute("aria-pressed",c===b);});
+$("gosto").value=EX.gosto;$("pra").value=EX.pra;$("idade").value=EX.idade;$("faixa").value=EX.faixa;
+$("amz").value=ls.get("g_amz");$("mlk").value=ls.get("g_ml");
+let svT;
+for(const id of ["amz","mlk"])$(id).addEventListener("input",()=>{ls.set(id==="amz"?"g_amz":"g_ml",$(id).value.trim());$("sv").textContent="Salvo neste navegador";clearTimeout(svT);svT=setTimeout(()=>$("sv").textContent="",1800);render(last);renderCat();});
+
+function renderCat(){
+ $("filt").innerHTML=["Todos",...CATS].map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===filtro}">${esc(c)}</button>`).join("");
+ const l=CAT.filter(c=>filtro==="Todos"||c.cat===filtro);
+ $("cnt").textContent=CAT.length+" produtos";
+ $("cgrid").innerHTML=l.map(it=>`<div class="mini"><span class="cattag">${esc(it.cat)} · ${LOJA[it.loja]}</span><b>${esc(it.nome)}</b><div class="acts">${btn(it)}</div></div>`).join("");
+}
+$("filt").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filtro=b.dataset.c;renderCat();});
+
+function render(r){
+ last=r; if(!r){$("res").innerHTML="";$("more").hidden=true;return;}
+ const its=(r.itens||[]).map(x=>({...CAT.find(c=>c.id===x.id),motivo:x.motivo})).filter(x=>x.id);
+ const sg=r.sugestoes||[];
+ let h=r.comentario?`<p>${esc(r.comentario)}</p>`:"";
+ h+=`<div class="cards">`;
+ h+=its.map(it=>`<article class="ic"><span class="stamp">${LOJA[it.loja]}</span><h3>${esc(it.nome)}<br><span class="by">${esc(it.cat)}</span></h3><p>${esc(it.motivo)}</p><div class="acts">${btn(it)}</div></article>`).join("");
+ h+=sg.map(s=>{const q=String(s.busca||s.titulo||"");return `<article class="ic"><span class="stamp">${s.tipo==="livro"?"Livro":"Busca"}</span><h3>${esc(s.titulo)}${s.autor?`<br><span class="by">${esc(s.autor)}</span>`:""}</h3><p>${esc(s.motivo)}</p><div class="acts"><a class="btn amz" href="${esc(amzSearch(q))}" target="_blank" rel="noopener sponsored">Ver na Amazon</a><a class="btn ml" href="${esc(mlSearch(q))}" target="_blank" rel="noopener sponsored">Ver no Mercado Livre</a></div></article>`}).join("");
+ h+=`</div>`;
+ if(!its.length&&!sg.length)h=`<p>Nenhuma ficha desta vez. Conte um pouco mais do seu gosto e tente de novo.</p>`;
+ $("res").innerHTML=h;$("more").hidden=false;
+}
+
+// Sem IA: escolhe pelo tipo, orçamento e palavras do gosto
+function local(){
+ const ok=FX[$("faixa").value]||FX["Sem limite"];
+ const w=$("gosto").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9]+/).filter(x=>x.length>3);
+ const pool=CAT.filter(c=>(tipo==="Kit presente"||c.cat===tipo)&&ok.includes(c.f)&&!vistos.includes(c.id));
+ const sc=c=>w.filter(x=>(c.tags+" "+c.nome).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(x)).length;
+ const l=pool.sort((a,b)=>sc(b)-sc(a)).slice(0,4);
+ return {comentario:l.length?"Escolhidos pelo tipo, pelo orçamento e pelas palavras do seu gosto.":"",itens:l.map(c=>({id:c.id,motivo:sc(c)?"Combina com o que você contou: "+c.tags+".":"Boa opção dentro do orçamento."}))};
+}
+
+function prompt(){
+ const p={item:tipo,gosto:$("gosto").value.trim(),para:$("pra").value,idade:$("idade").value||"não informada",orcamento:$("faixa").value};
+ const cat=CAT.map(({id,cat,nome,tags,f})=>({id,cat,nome,tags,faixa:f}));
+ return `Você é o curador do app Garimpo Literário, que sugere livros e acessórios de leitura para brasileiros.
+PEDIDO: ${JSON.stringify(p)}
+CATÁLOGO DE PRODUTOS REAIS (faixa aproximada: b até R$30, m R$30-80, a R$80-150, s acima de R$150): ${JSON.stringify(cat)}
+JÁ MOSTRADOS (não repita): ${JSON.stringify(vistos)}
+Regras:
+- Se o item for "Livro": "itens" vazio e "sugestoes" com exatamente 3 livros que existem de verdade e têm edição em português no Brasil, com título em português e autor corretos. Se não tiver certeza de que o livro existe, não sugira. "busca" = título + autor.
+- Se o item for um tipo de acessório: "itens" com 2 a 4 ids do catálogo daquele tipo ("cat" igual ao item), os que mais combinam com o gosto e cabem no orçamento. Se nada do catálogo combinar, mande menos itens e no máximo 1 em "sugestoes" (tipo "acessorio", busca genérica sem inventar marca).
+- Se o item for "Kit presente": "itens" com 3 ou 4 ids de tipos diferentes que formem um bom presente, e opcionalmente 1 livro real em "sugestoes".
+- Use só ids que estão no catálogo. Respeite a idade (nada adulto para menores de 18; book nook só a partir de 14). Nunca escreva preços.
+- "motivo": 1 ou 2 frases em português do Brasil ligando o produto ao gosto da pessoa, sem exagero.
+- "comentario": 1 frase curta e natural.
+Responda só com JSON: {"comentario":"","itens":[{"id":"","motivo":""}],"sugestoes":[{"tipo":"livro|acessorio","titulo":"","autor":"","motivo":"","busca":""}]}`;
+}
+
+async function garimpar(nova){
+ if(busy)return;
+ if(!$("gosto").value.trim()){$("st").className="status err";$("st").textContent="Conte do que você gosta para a gente garimpar.";$("gosto").focus();return;}
+ if(!nova)vistos=[];
+ $("tag").textContent="";
+ if(!sample){
+  if(tipo==="Livro"){$("st").className="status err";$("st").textContent="A sugestão de livros precisa da IA, que não está disponível nesta visualização.";return;}
+  const r=local();for(const x of r.itens)vistos.push(x.id);
+  $("st").className="status";$("st").textContent=r.itens.length?"":"Nada novo nessa faixa de preço. Tente outra faixa ou outro tipo.";render(r.itens.length?r:null);return;
+ }
+ busy=true;$("go").disabled=true;$("outra").disabled=true;
+ $("st").className="status";$("st").innerHTML='<span class="spin"></span>Garimpando nas estantes...';
+ try{
+  const r=await sample.json(prompt(),{modelTier:"default",cache:false});
+  r.itens=(r.itens||[]).filter(x=>CAT.some(c=>c.id===x.id)&&!vistos.includes(x.id));
+  for(const x of r.itens)vistos.push(x.id);
+  for(const s of (r.sugestoes||[]))vistos.push(s.titulo);
+  $("st").textContent="";render(r);
+ }catch(e){
+  $("st").className="status err";
+  $("st").textContent=e&&e.code==="rate_limited"?"Muitas buscas seguidas. Espere um pouco e tente de novo.":e&&e.code==="not_granted"?"A IA não foi liberada para esta página.":"Não deu para garimpar agora. Tente de novo.";
+ }finally{busy=false;$("go").disabled=false;$("outra").disabled=false;}
+}
+
+$("f").addEventListener("submit",e=>{e.preventDefault();garimpar(false);});
+$("outra").addEventListener("click",()=>garimpar(true));
+$("limpa").addEventListener("click",()=>{vistos=[];render(null);$("st").textContent="";$("tag").textContent="";$("gosto").value="";$("idade").value="";$("gosto").focus();});
+
+$("tag").textContent="Exemplo de busca";
+render(EX.resp);renderCat();
+for(const x of EX.resp.itens)vistos.push(x.id);
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{sample=s;}).catch(()=>{});}
+
+}
+</script>
+</body>
+</html>
