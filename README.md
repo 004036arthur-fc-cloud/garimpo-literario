@@ -1,6 +1,6 @@
 # Garimpo Literário
 
-App que sugere livros e acessórios de leitura (marca-páginas, luminárias, porta-livros, suportes, ex-libris, book nooks) a partir do gosto da pessoa, com links para produtos reais da Amazon e do Mercado Livre.
+App que sugere livros e acessórios de leitura (marca-páginas, marcadores adesivos, luminárias, capas e suportes de livro) a partir do gosto da pessoa, com links para produtos reais da Amazon e do Mercado Livre.
 
 - Versão publicada no Claude: https://claude.ai/artifact/Ax6yKdB5HzySuygS4mUin8
 
